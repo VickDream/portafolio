@@ -55,4 +55,11 @@ export const projectsData = [
     description: "Una super talentonsa y rockstar DJ's",
     link: "https://marianabarcenasdj.pages.dev/"
   },
+  {
+    id: 9,
+    img: "zodiacalsignal.webp",
+    name: "Zodiacal Signal",
+    description: "Consulta tu Horóscopo en tiempo real",
+    link: "https://signozodiacal.pages.dev/"
+  },
 ];
