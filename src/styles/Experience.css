@@ -18,18 +18,33 @@
 
 .timeline-header {
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent-soft);
+  opacity: 0.8;
+  margin-bottom: 0.6rem;
 }
 
 .timeline-header h2 {
-  font-size: 2rem; /* Reducido de 2.8rem */
+  font-size: clamp(1.75rem, 3.6vw, 2.4rem); /* Reducido de 2.8rem */
   font-weight: 800;
+  letter-spacing: -0.02em;
   color: #ffffff;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.4rem;
 }
 
 .timeline-header p {
   color: var(--color-muted, #9ca3af);
   font-size: 0.95rem; /* Reducido */
+  max-width: 42ch;
 }
 
 /* --- Contenedor de la Línea de Tiempo --- */
@@ -37,7 +52,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1.2rem; /* Reducido de 2.5rem */
+  gap: 2rem; /* Reducido de 2.5rem */
   padding-left: 1.5rem; /* Reducido */
 }
 
@@ -49,13 +64,21 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, 
-    transparent, 
-    var(--color-accent, #a855f7) 10%, 
-    var(--color-accent, #a855f7) 90%, 
+  background: linear-gradient(to bottom,
+    transparent,
+    var(--color-accent, #a855f7) 10%,
+    var(--color-accent, #a855f7) 90%,
     transparent
   );
   opacity: 0.4;
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 1.4s var(--ease-out-expo) 0.25s;
+}
+
+/* La línea se dibuja al entrar la sección */
+.experience-section.active .timeline::before {
+  transform: scaleY(1);
 }
 
 /* --- Items del Timeline --- */
@@ -68,28 +91,53 @@
 .timeline-dot {
   position: absolute;
   left: -1.8rem; /* Ajustado a la nueva línea */
-  top: 0.4rem;
-  width: 12px; /* Más pequeño */
-  height: 12px;
+  top: 1.4rem;
+  width: 11px; /* Más pequeño */
+  height: 11px;
   background-color: var(--color-accent, #a855f7);
   border-radius: 50%;
   box-shadow: 0 0 10px rgba(168, 85, 247, 0.8);
   border: 2px solid #0b0914;
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  transform: scale(1.45);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 1);
 }
 
 /* Contenido del item */
 .timeline-content {
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 1rem; /* Reducido de 1.5rem */
-  border-radius: 12px;
-  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 1.35rem 1.4rem; /* Reducido de 1.5rem */
+  border-radius: var(--radius-md, 12px);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s var(--ease-out-expo);
+}
+
+/* Filo de luz superior al hover */
+.timeline-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.9), transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
 .timeline-content:hover {
   background: rgba(255, 255, 255, 0.04);
   border-color: rgba(168, 85, 247, 0.3);
-  transform: translateX(3px);
+  transform: translateX(4px);
+}
+
+.timeline-content:hover::before {
+  opacity: 1;
 }
 
 .timeline-date {
@@ -139,6 +187,7 @@
 @media (min-width: 1024px) {
   .timeline {
     flex-direction: row; /* Cambia a horizontal */
+    align-items: stretch; /* Todas las tarjetas a la misma altura */
     gap: 1.5rem;
     padding-left: 0;
     padding-top: 1.5rem; /* Espacio para la línea horizontal */
@@ -152,16 +201,18 @@
     bottom: auto;
     width: 100%;
     height: 2px;
-    background: linear-gradient(to right, 
-      transparent, 
-      var(--color-accent, #a855f7) 10%, 
-      var(--color-accent, #a855f7) 90%, 
+    background: linear-gradient(to right,
+      transparent,
+      var(--color-accent, #a855f7) 10%,
+      var(--color-accent, #a855f7) 90%,
       transparent
     );
+    transform-origin: left center;
   }
 
   .timeline-item {
     flex: 1; /* Ocupan el mismo ancho */
+    display: flex;
     padding-left: 0;
     padding-top: 1.5rem; /* Espacio para el punto */
   }
@@ -174,10 +225,17 @@
 
   .timeline-content {
     text-align: center; /* Centramos el texto en horizontal */
-    height: 100%; /* Para que todas las tarjetas tengan la misma altura */
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
+  }
+
+  /* Las etiquetas se anclan abajo: las tarjetas quedan alineadas
+     aunque el texto tenga distinto número de líneas. */
+  .timeline-content .timeline-tags {
+    margin-top: auto;
+    padding-top: 0.75rem;
   }
 
   .timeline-tags {

@@ -1,47 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* Los tokens globales viven en index.css */
 
-:root {
-  --bg-primary: #0b0914;
-  --bg-secondary: #141026;
-  --color-text: #f3e8ff;
-  --color-muted: #9ca3af;
-  --color-accent: #a855f7;
-  --color-accent-hover: #c084fc;
-  --border-color: #2e234a;
-  
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  user-select: none;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--font-sans);
-  background-color: var(--bg-primary);
-  color: var(--color-text);
-  overflow-x: hidden;
+.portfolio-shell {
+  position: relative;
+  /* El riel de navegación se traslada 24px al ocultarse: no debe
+     crear scroll horizontal en móvil. */
+  overflow-x: clip;
 }
 
 .portfolio-container {
   position: relative;
   height: 100vh;
   overflow-y: scroll;
-  scroll-snap-type: y mandatory;
-  scrollbar-width: none; 
   overflow-x: hidden;
+  /* proximity en vez de mandatory: el snap deja de "atrapar" al usuario
+     y permite leer secciones largas (móvil) sin pelear con el scroll. */
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-y: contain;
 }
 
 .portfolio-container::-webkit-scrollbar {
   display: none;
+}
+
+/* Cada sección es un punto de aterrizaje, pero el header flotante
+   no debe tapar el título. */
+.full-section {
+  scroll-margin-top: 0;
 }
 
 /* --- FONDO NUEVO: Aurora Boreal + Textura de Ruido --- */
@@ -52,7 +38,7 @@ body {
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background: 
+  background:
     radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.45), transparent 45%),
     radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.35), transparent 45%),
     radial-gradient(circle at 50% 50%, rgba(192, 132, 252, 0.15), transparent 60%);
@@ -119,28 +105,60 @@ body {
 .full-section {
   position: relative;
   z-index: 1;
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
   width: 100%;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 1.5rem;
+  padding: var(--space-12) var(--space-6);
   text-align: center;
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
-/* Clase que se activa con JS al hacer scroll y entrar en vista */
-.full-section.active {
+/* --- Reveal escalonado por elemento ---
+   Antes toda la sección aparecía de golpe. Ahora cada hijo con
+   [data-reveal] entra con su propio retraso, lo que da ritmo y aire. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo),
+    filter 0.9s var(--ease-out-expo);
+  filter: blur(6px);
+  transition-delay: calc(var(--reveal-delay, 0) * 90ms);
+  will-change: opacity, transform;
+}
+
+.full-section.active [data-reveal] {
   opacity: 1;
   transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Fallback: si no hay JS/observer, el contenido nunca debe quedarse oculto */
+.no-observer [data-reveal] {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 @media (max-width: 768px) {
   .full-section {
-    padding: 1rem;
+    padding: var(--space-16) var(--space-4) var(--space-20);
+    min-height: 100svh;
+  }
+}
+
+/* Móviles bajos (landscape o pantallas pequeñas): permitir contenido
+   más alto que la ventana en vez de recortarlo */
+@media (max-height: 640px) and (min-width: 769px) {
+  .full-section {
+    min-height: 100vh;
+    height: auto;
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
   }
 }

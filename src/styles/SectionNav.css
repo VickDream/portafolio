@@ -1,0 +1,164 @@
+/* Riel de navegación lateral */
+
+.section-nav {
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.75rem);
+  top: 50%;
+  z-index: 50;
+  transform: translate(24px, -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.5s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo);
+}
+
+.section-nav.is-visible {
+  opacity: 1;
+  transform: translate(0, -50%);
+  pointer-events: auto;
+}
+
+.section-nav-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem 0.70rem;
+  border-radius: 999px;
+  background: rgba(20, 16, 38, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.section-nav-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(243, 232, 255, 0.28);
+  cursor: pointer;
+  transition:
+    background-color 0.35s ease,
+    transform 0.35s var(--ease-spring);
+}
+
+.section-nav-dot::after {
+  /* Zona de toque más grande que el punto (a11y móvil) */
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+}
+
+.section-nav-dot:hover {
+  background: var(--color-accent-soft);
+  transform: scale(1.35);
+}
+
+.section-nav-dot.is-active {
+  background: var(--color-accent);
+  transform: scale(1.15);
+}
+
+/* Anillo que respira sobre la sección activa */
+.section-nav-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(192, 132, 252, 0.75);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-spring);
+}
+
+.section-nav-dot.is-active .section-nav-ring {
+  opacity: 1;
+  transform: scale(1);
+  animation: navRingPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes navRingPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.45);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(168, 85, 247, 0);
+  }
+}
+
+/* Etiqueta que aparece al pasar el cursor → el usuario sabe a dónde va */
+.section-nav-label {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  transform: translate(6px, -50%);
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+  background: rgba(20, 16, 38, 0.9);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  padding: 0.28rem 0.6rem;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.section-nav-dot:hover .section-nav-label,
+.section-nav-dot:focus-visible .section-nav-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (max-width: 768px) {
+  .section-nav {
+    right: 0;
+    /* Discreto sobre el contenido: en móvil el riel no debe mandar */
+    opacity: 0.55;
+    transform: translate(6px, -50%);
+  }
+
+  .section-nav.is-visible {
+    opacity: 0.55;
+    transform: translate(0, -50%);
+  }
+
+  .section-nav:hover,
+  .section-nav:focus-within {
+    opacity: 1;
+  }
+
+  .section-nav-inner {
+    gap: 0.7rem;
+    padding: 0.7rem 0.4rem;
+    border-radius: 999px 0 0 999px;
+    border-right: none;
+    background: rgba(20, 16, 38, 0.6);
+  }
+
+  .section-nav-label {
+    display: none;
+  }
+
+  .section-nav-dot {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* En pantallas muy angostas el riel estorba: se oculta y queda el
+   scroll natural + los atajos de teclado. */
+@media (max-width: 380px) {
+  .section-nav {
+    display: none;
+  }
+}

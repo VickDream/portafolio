@@ -1,67 +1,60 @@
-import React from 'react';
 import '../styles/Experience.css';
+
+const STEPS = [
+  {
+    date: '2023',
+    title: 'Primeros Pasos en la Web',
+    description: 'Descubrí HTML, CSS y JavaScript. Construí mis primeros sitios estáticos.',
+    tags: ['HTML5', 'CSS3', 'JavaScript'],
+  },
+  {
+    date: '2024',
+    title: 'El Salto a React',
+    description: 'Adopté React para interfaces dinámicas. Aprendí componentes, props y estados.',
+    tags: ['React', 'Vite', 'Git'],
+  },
+  {
+    date: 'Actualidad',
+    title: 'Enfoque en UX/UI y Rendimiento',
+    description: 'Optimizo imágenes, animaciones y estructura de código para una web más rápida.',
+    tags: ['UX/UI', 'Optimización', 'WebP'],
+  },
+];
 
 export default function Experience() {
   return (
-    <section className="full-section experience-section">
+    <section id="experience" className="full-section experience-section">
       <div className="timeline-container">
-        
+
         <div className="timeline-header">
-          <h2>Mi Trayectoria</h2>
-          <p>De los primeros pasos al código profesional.</p>
+          <span className="timeline-eyebrow" data-reveal style={{ '--reveal-delay': 0 }}>
+            02 — Trayectoria
+          </span>
+          <h2 data-reveal style={{ '--reveal-delay': 1 }}>Mi Trayectoria</h2>
+          <p data-reveal style={{ '--reveal-delay': 2 }}>De los primeros pasos al código profesional.</p>
         </div>
 
         <div className="timeline">
-          {/* Item 1 */}
-          <div className="timeline-item">
-            <div className="timeline-dot"></div>
-            <div className="timeline-content">
-              <span className="timeline-date">2023</span>
-              <h3>Primeros Pasos en la Web</h3>
-              <p>
-                Descubrí HTML, CSS y JavaScript. Construí mis primeros sitios estáticos.
-              </p>
-              <div className="timeline-tags">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>JavaScript</span>
+          {STEPS.map((step, index) => (
+            <div
+              className="timeline-item"
+              key={step.title}
+              data-reveal
+              style={{ '--reveal-delay': index + 3 }}
+            >
+              <div className="timeline-dot"></div>
+              <div className="timeline-content">
+                <span className="timeline-date">{step.date}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                <div className="timeline-tags">
+                  {step.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-
-          {/* Item 2 */}
-          <div className="timeline-item">
-            <div className="timeline-dot"></div>
-            <div className="timeline-content">
-              <span className="timeline-date">2024</span>
-              <h3>El Salto a React</h3>
-              <p>
-                Adopté React para interfaces dinámicas. Aprendí componentes, props y estados.
-              </p>
-              <div className="timeline-tags">
-                <span>React</span>
-                <span>Vite</span>
-                <span>Git</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Item 3 */}
-          <div className="timeline-item">
-            <div className="timeline-dot"></div>
-            <div className="timeline-content">
-              <span className="timeline-date">Actualidad</span>
-              <h3>Enfoque en UX/UI y Rendimiento</h3>
-              <p>
-                Optimizo imágenes, animaciones y estructura de código para una web más rápida.
-              </p>
-              <div className="timeline-tags">
-                <span>UX/UI</span>
-                <span>Optimización</span>
-                <span>WebP</span>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
