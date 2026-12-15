@@ -8,11 +8,11 @@ import SectionNav from './components/SectionNav';
 import ScrollProgress from './components/ScrollProgress';
 import './App.css';
 
-const SECTION_IDS = ['hero', 'about', 'experience', 'projects', 'socials'];
+const SECTION_IDS = ["hero", "about", "experience", "projects", "socials"];
 
 function App() {
   const containerRef = useRef(null);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState("hero");
   const [isPastHero, setIsPastHero] = useState(false);
 
   /* Recorre el portafolio hasta una sección concreta.
@@ -23,10 +23,12 @@ function App() {
     const target = document.getElementById(id);
     if (!container || !target) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     container.scrollTo({
       top: target.offsetTop,
-      behavior: prefersReduced ? 'auto' : 'smooth',
+      behavior: prefersReduced ? "auto" : "smooth",
     });
   }, []);
 
@@ -34,11 +36,11 @@ function App() {
     const container = containerRef.current;
     if (!container) return;
 
-    const sections = Array.from(container.querySelectorAll('.full-section'));
+    const sections = Array.from(container.querySelectorAll(".full-section"));
 
-    if (!('IntersectionObserver' in window)) {
-      container.classList.add('no-observer');
-      sections.forEach((s) => s.classList.add('active'));
+    if (!("IntersectionObserver" in window)) {
+      container.classList.add("no-observer");
+      sections.forEach((s) => s.classList.add("active"));
       return;
     }
 
@@ -48,12 +50,12 @@ function App() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('active');
+            entry.target.classList.add("active");
             revealObserver.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.15, root: container }
+      { threshold: 0.15, root: container },
     );
 
     // Sección activa: elige la que ocupa más pantalla, no la que cruza un umbral.
@@ -63,11 +65,12 @@ function App() {
         let best = null;
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          if (!best || entry.intersectionRatio > best.intersectionRatio) best = entry;
+          if (!best || entry.intersectionRatio > best.intersectionRatio)
+            best = entry;
         });
         if (best) setActiveSection(best.target.id);
       },
-      { threshold: [0.25, 0.5, 0.75], root: container }
+      { threshold: [0.25, 0.5, 0.75], root: container },
     );
 
     sections.forEach((section) => {
@@ -79,12 +82,12 @@ function App() {
       setIsPastHero(container.scrollTop > window.innerHeight * 0.55);
     };
     handleScroll();
-    container.addEventListener('scroll', handleScroll, { passive: true });
+    container.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       revealObserver.disconnect();
       activeObserver.disconnect();
-      container.removeEventListener('scroll', handleScroll);
+      container.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -97,8 +100,8 @@ function App() {
         scrollToSection(SECTION_IDS[index]);
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [scrollToSection]);
 
   return (
@@ -113,8 +116,8 @@ function App() {
 
       <main className="portfolio-container" ref={containerRef}>
         <Hero
-          onScrollToProjects={() => scrollToSection('projects')}
-          onNext={() => scrollToSection('about')}
+          onScrollToProjects={() => scrollToSection("projects")}
+          onNext={() => scrollToSection("about")}
         />
         <About />
         <Experience />
