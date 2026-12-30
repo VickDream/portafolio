@@ -1,15 +1,20 @@
-import { FaGithub, FaInstagram } from 'react-icons/fa';
-import '../styles/Socials.css';
+import { FaGithub, FaInstagram } from "react-icons/fa";
+import "../styles/Socials.css";
 
 export default function Socials() {
   return (
     <section id="socials" className="full-section socials-section">
-      <div className="socials-content-wrapper" data-reveal style={{ '--reveal-delay': 0 }}>
+      <div
+        className="socials-content-wrapper"
+        data-reveal
+        style={{ "--reveal-delay": 0 }}
+      >
         <span className="socials-eyebrow">04 — Contacto</span>
 
         <h2 className="socials-title">Conectemos</h2>
         <p className="socials-subtitle">
-          ¿Tienes algún proyecto en mente? Hablemos. Respondo rápido y sin rodeos.
+          ¿Tienes algún proyecto en mente? Hablemos. Respondo rápido y sin
+          rodeos.
         </p>
 
         <a
@@ -36,7 +41,9 @@ export default function Socials() {
             aria-label="GitHub"
             title="GitHub"
           >
-            <span className="icon-box"><FaGithub /></span>
+            <span className="icon-box">
+              <FaGithub />
+            </span>
           </a>
 
           <a
@@ -47,14 +54,18 @@ export default function Socials() {
             aria-label="Instagram"
             title="Instagram"
           >
-            <span className="icon-box"><FaInstagram /></span>
+            <span className="icon-box">
+              <FaInstagram />
+            </span>
           </a>
         </div>
       </div>
 
       <footer className="portfolio-footer">
-        <span>© {new Date().getFullYear()} Víctor Mosqueda</span>
-        <span className="portfolio-footer-sep" aria-hidden="true">·</span>
+        <span>© {new Date().getFullYear()} VickMetadeth</span>
+        <span className="portfolio-footer-sep" aria-hidden="true">
+          ·
+        </span>
         <span>Diseñado y construido con intención</span>
       </footer>
     </section>

@@ -5,6 +5,7 @@ const LABELS = {
   about: 'Sobre mí',
   experience: 'Trayectoria',
   projects: 'Proyectos',
+  design: 'Diseño',
   socials: 'Contacto',
 };
 

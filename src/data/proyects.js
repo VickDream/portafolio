@@ -70,3 +70,66 @@ export const projectsData = [
     link: "https://fryday-715.pages.dev/",
   },
 ];
+
+export const graphicDesignsData = [
+  {
+    id: "gd-1",
+    title: "FryDay",
+    category: "Fast Food",
+    img: "fryday.png",
+    year: "2026",
+    description: "Fast Food.",
+    tags: ["Boneless", "Alitas", "Fast Food", "Identidad Visual"],
+  },
+  // {
+  //   id: "gd-2",
+  //   title: "Tacos El Amigo Sam",
+  //   category: "Identidad Visual",
+  //   img: "",
+  //   year: "2024",
+  //   description:
+  //     "Segunda edición gráfica con acentos lumínicos de alto contraste, pensada para plataformas digitales y banners impresos.",
+  //   tags: ["Identidad Visual", "Eventos", "Tacos"],
+  // },
+  {
+    id: "gd-3",
+    title: "Sweet Munchies",
+    category: "Identidad Visual",
+    img: "sweetmunchies.png",
+    year: "2026",
+    description:
+      "Identidad gráfica fresca y dinámica enfocada en alimentación consciente, colores orgánicos y composición limpia.",
+    tags: ["Diseño Publicitario", "Identidad Visual", "Vector"],
+  },
+  // ,
+  // {
+  //   id: "gd-4",
+  //   title: "Signo Zodiacal - Editorial",
+  //   category: "Arte Digital",
+  //   img: "signozodiacal.webp",
+  //   year: "2023",
+  //   description:
+  //     "Ilustración y diseño conceptual para horóscopo semanal, fusionando texturas cósmicas y jerarquía tipográfica.",
+  //   tags: ["Editorial", "Texturas", "Concept Art"],
+  // },
+  // {
+  //   id: "gd-5",
+  //   title: "Livi Repostería Fina",
+  //   category: "Identidad de Marca",
+  //   img: "livi-reposteria.png",
+  //   year: "2023",
+  //   description:
+  //     "Diseño delicado, paleta suave y elegancia visual diseñada para conectar emocionalmente con amantes de la repostería.",
+  //   tags: ["Packaging", "Logotipo", "Minimalista"],
+  // },
+  // {
+  //   id: "gd-6",
+  //   title: "Enigma Soluciones - Branding",
+  //   category: "Papelería & Corp",
+  //   img: "tarjeta_enigma.webp",
+  //   year: "2024",
+  //   description:
+  //     "Desarrollo de tarjetas y piezas publicitarias profesionales enfocadas en coherencia de marca e impresión premium.",
+  //   tags: ["Branding", "Papelería", "Impresión"],
+  // },
+];

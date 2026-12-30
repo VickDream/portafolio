@@ -30,24 +30,33 @@
   scroll-margin-top: 0;
 }
 
-/* --- FONDO NUEVO: Aurora Boreal + Textura de Ruido --- */
-/* Capa 1: Gradientes de color difuminados (Aurora) */
+/* --- Fondo aurora: movimiento sutil con capas optimizadas para composición --- */
 .portfolio-container::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: -15%;
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.45), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.35), transparent 45%),
-    radial-gradient(circle at 50% 50%, rgba(192, 132, 252, 0.15), transparent 60%);
-  filter: blur(80px);
-  /* Reutilizamos tus animaciones pero adaptadas al nuevo fondo */
-  animation: wanderDriftA 30s ease-in-out infinite alternate, spinA 60s linear infinite;
+    radial-gradient(ellipse at 15% 20%, rgba(168, 85, 247, 0.4), transparent 45%),
+    radial-gradient(ellipse at 85% 80%, rgba(59, 130, 246, 0.3), transparent 45%),
+    radial-gradient(ellipse at 50% 50%, rgba(192, 132, 252, 0.13), transparent 60%);
+  animation:
+    wanderDriftA 32s ease-in-out infinite alternate,
+    auroraPulse 9s ease-in-out infinite alternate;
+  will-change: transform, opacity;
 }
 
-/* Capa 2: Textura de Ruido sutil para acabado premium */
+@keyframes auroraPulse {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Capa de ruido decorativa, sin interceptar eventos. */
 .portfolio-container::after {
   content: "";
   position: fixed;

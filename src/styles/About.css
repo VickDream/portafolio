@@ -145,10 +145,6 @@
   animation: marqueeScroll 32s linear infinite;
 }
 
-.about-marquee:hover .about-marquee-track {
-  animation-play-state: paused;
-}
-
 .about-marquee-track span {
   position: relative;
   font-family: var(--font-mono);

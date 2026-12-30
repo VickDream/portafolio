@@ -3,6 +3,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
+import GraphicDesign from './components/GraphicDesign';
 import Socials from './components/Socials';
 import SectionNav from './components/SectionNav';
 import ScrollProgress from './components/ScrollProgress';
@@ -122,6 +123,7 @@ function App() {
         <About />
         <Experience />
         <Projects />
+        <GraphicDesign />
         <Socials />
       </main>
     </div>

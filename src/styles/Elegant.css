@@ -576,3 +576,95 @@ body {
     animation: none;
   }
 }
+
+/* Integración de la sección Diseño Gráfico con el tema Elegante */
+.gd-eyebrow {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.17em;
+  opacity: 1;
+}
+
+.gd-section h2 {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.gd-subtitle {
+  color: var(--color-muted);
+}
+
+.gd-carousel-container {
+  background: rgba(255, 255, 255, 0.44);
+  border-color: rgba(41, 43, 37, 0.1);
+  border-radius: 6px;
+  backdrop-filter: blur(8px);
+}
+
+.gd-card {
+  border-radius: 6px;
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 40px -24px rgba(30, 31, 27, 0.65);
+}
+
+.gd-card:hover {
+  border-color: rgba(209, 195, 160, 0.75);
+  box-shadow: 0 22px 42px -24px rgba(30, 31, 27, 0.7);
+}
+
+.gd-card-badge {
+  background: rgba(41, 43, 37, 0.85);
+  color: var(--bg-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.gd-card-year {
+  color: var(--color-accent-soft);
+}
+
+.gd-card-action {
+  color: #d5c5a4;
+}
+
+.gd-modal-backdrop {
+  background: rgba(30, 31, 27, 0.8);
+  backdrop-filter: blur(12px);
+}
+
+.gd-modal-card {
+  background: var(--bg-primary);
+  border-color: rgba(41, 43, 37, 0.2);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+.gd-modal-close {
+  background: rgba(41, 43, 37, 0.1);
+  border-color: rgba(41, 43, 37, 0.2);
+  color: var(--color-text);
+}
+
+.gd-modal-close:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.gd-modal-info h3 {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+}
+
+.gd-modal-cat {
+  color: var(--color-accent);
+}
+
+.gd-modal-tags span {
+  color: var(--color-accent);
+  background: rgba(104, 116, 90, 0.1);
+  border-color: rgba(104, 116, 90, 0.25);
+}
